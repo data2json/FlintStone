@@ -6,10 +6,7 @@
 
 **FlintStone** is an open-source (`Apache-2.0`) synthetic pre-training corpus forge built on a single co-resident `Qwen/Qwen3.5-4B` `vLLM` engine with **5 specialized LoRA adapters**.
 
-Inspired by [PleiAs](https://huggingface.co/PleIAs)'s [***It's All Training*** (`arXiv:2609.37891`)](https://arxiv.org/abs/2609.37891) ([**SYNTH**](https://huggingface.co/datasets/PleIAs/SYNTH) / [**BAGUETTOTRON**](https://huggingface.co/PleIAs/Baguettotron), NeurIPS 2026)—which collapses pre-, mid-, and post-training into a single synthetic next-token stream—**FlintStone** reproduces the 6-axis constraint-prior query generator and 7 SYNTH stenographic task adapters while extending them with **Causal RLVR `Q -> I -> A` Blueprint Planning (`94.16%` GSM8K)**, **20-domain frontier reasoning (`97.73%` `OpenFrontier-10K` QAG)**, **container-free 15-language answering**, and **1-token Platt-calibrated corpus filtering**—all running simultaneously on a **single 24 GB GPU**.
-
-> [!NOTE]
-> **Foundational Credit — PleiAs *It's All Training* (NeurIPS 2026):** FlintStone is an independent open-source (`Apache-2.0`) reproduction and `Q -> I -> A` RLVR extension of the auxiliary generation recipe introduced in [***It's All Training*** (`arXiv:2609.37891`)](https://arxiv.org/abs/2609.37891), building on the ideas behind [**`PleIAs/SYNTH`**](https://huggingface.co/datasets/PleIAs/SYNTH) and the [**`PleIAs/Baguettotron`**](https://huggingface.co/PleIAs/Baguettotron) ([`600m`](https://huggingface.co/PleIAs/baguettotron-600m) / [`MoE`](https://huggingface.co/PleIAs/Baguettotron-MoE)) model suite.
+Using [PleiAs](https://huggingface.co/PleIAs)'s [***It's All Training*** (`arXiv:2609.37891`)](https://arxiv.org/abs/2609.37891) ([**SYNTH**](https://huggingface.co/datasets/PleIAs/SYNTH) / [**BAGUETTOTRON**](https://huggingface.co/PleIAs/Baguettotron), NeurIPS 2026) as the motivation for the single-stage pre-training data format (6-axis constraint-prior queries + compact stenographic `<think>` traces), **FlintStone** combines **Causal RLVR `Q -> I -> A` Blueprint Planning (`94.16%` GSM8K)**, **20-domain frontier reasoning (`97.73%` `OpenFrontier-10K` QAG)**, **live `vLLM` logprob Shannon entropy (`⟨H≈X.X⟩`)**, **container-free 15-language answering**, and **1-token Platt-calibrated corpus filtering**—all running simultaneously on a **single 24 GB GPU**.
 
 ---
 
