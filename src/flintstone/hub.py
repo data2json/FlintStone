@@ -182,7 +182,7 @@ configs:
 
 # {title}
 
-Synthetic pre-training corpus generated end-to-end with **[FlintStone](https://github.com/data2json/FlintStone)** using the 5 co-resident `Qwen/Qwen3.5-4B` LoRA adapters on Hugging Face Hub:
+Synthetic pre-training corpus generated end-to-end with **[FlintStone](https://github.com/data2json/FlintStone)**—an open-source (`Apache-2.0`) reproduction and `Q -> I -> A` RLVR extension of [PleiAs](https://huggingface.co/PleIAs)'s [***It's All Training*** (`arXiv:2609.37891`)](https://arxiv.org/abs/2609.37891) ([**SYNTH**](https://huggingface.co/datasets/PleIAs/SYNTH) / [**BAGUETTOTRON**](https://huggingface.co/PleIAs/Baguettotron), NeurIPS 2026)—using the 5 co-resident `Qwen/Qwen3.5-4B` LoRA adapters on Hugging Face Hub:
 
 1. [`essobi/FlintStone-4B-Query`](https://huggingface.co/essobi/FlintStone-4B-Query) — Stage-0 6-axis SYNTH constraint-prior query generator (`positive`/`negative`/`absurd`/`ambiguous`)
 2. [`essobi/FlintStone-4B-Instruct`](https://huggingface.co/essobi/FlintStone-4B-Instruct) — Stage-1 RLVR-trained blind blueprint planner (`Q -> I` & `(<TEXT>, Q) -> I`, `k-DPP` diverse plans)
