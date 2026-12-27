@@ -62,7 +62,10 @@ class FlintStoneConfig:
     dpp_keep: int = 1
     gpu_memory_utilization: float = 0.85
     max_model_len: int = 4096
-    max_num_seqs: int = 128
+    max_num_seqs: int = 64
+    max_loras: int = 2
+    max_cpu_loras: int = 8
+    enforce_eager: bool = False
     cache_dir: str | Path | None = None
     seeds_path: str | Path | None = None
     repo_overrides: dict[str, str] = field(default_factory=dict)
@@ -112,9 +115,24 @@ class FlintStoneEngine:
             else PlattCalibration()
         )
 
+        import torch
         from transformers import AutoTokenizer
         from vllm import LLM
         from vllm.lora.request import LoRARequest
+
+        gpu_mem = cfg.gpu_memory_utilization
+        max_seqs = cfg.max_num_seqs
+        eager = cfg.enforce_eager
+        if torch.cuda.is_available():
+            free_b, total_b = torch.cuda.mem_get_info()
+            free_frac = free_b / max(total_b, 1)
+            free_gib = free_b / (1024**3)
+            # Gracefully adapt when co-located with another workload on a shared 24 GB GPU
+            if gpu_mem > free_frac * 0.90:
+                gpu_mem = round(max(0.35, free_frac * 0.88), 3)
+            if free_gib < 16.0:
+                max_seqs = min(max_seqs, 24)
+                eager = True
 
         self.tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
         self.llm = LLM(
@@ -122,12 +140,14 @@ class FlintStoneEngine:
             dtype="bfloat16",
             language_model_only=True,
             enable_lora=True,
-            max_loras=5,
+            max_loras=cfg.max_loras,
+            max_cpu_loras=max(cfg.max_cpu_loras, cfg.max_loras, 5),
             max_lora_rank=64,
             max_logprobs=32,
             max_model_len=cfg.max_model_len,
-            gpu_memory_utilization=cfg.gpu_memory_utilization,
-            max_num_seqs=cfg.max_num_seqs,
+            gpu_memory_utilization=gpu_mem,
+            max_num_seqs=max_seqs,
+            enforce_eager=eager,
             enable_prefix_caching=True,
         )
         self.loras: dict[str, Any] = {
@@ -551,7 +571,8 @@ class FlintStoneEngine:
                 for role in self.adapter_paths
             },
             "resolved_adapter_snapshots": {
-                role: str(path) for role, path in self.adapter_paths.items()
+                role: str(path).replace(str(Path.home()), "~")
+                for role, path in self.adapter_paths.items()
             },
             "mode": self.cfg.mode,
             "requested_records": total,

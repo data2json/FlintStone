@@ -2,7 +2,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Base Model: Qwen/Qwen3.5-4B](https://img.shields.io/badge/Base_Model-Qwen%2FQwen3.5--4B-6f42c1.svg)](https://huggingface.co/Qwen/Qwen3.5-4B)
-[![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-FlintStone%20Suite-ffb000.svg)](https://huggingface.co/essobi)
+[![Hugging Face Collection](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Collection-FlintStone%20Suite-ffb000.svg)](https://huggingface.co/collections/essobi/flintstone-5-lora-synthetic-pre-training-data-forge-6b30812b3195a1105bd601c2)
 
 **FlintStone** is an open-source (`Apache-2.0`) synthetic pre-training corpus forge built on a single co-resident `Qwen/Qwen3.5-4B` `vLLM` engine with **5 specialized LoRA adapters**.
 
@@ -22,6 +22,7 @@ All 5 LoRA adapters target `Qwen/Qwen3.5-4B`'s language-model layers (`self_attn
 | [`essobi/FlintStone-4B-Answer`](https://huggingface.co/essobi/FlintStone-4B-Answer) | **Stage 2B** — Container-free 15-language `<TEXT>`-grounded responder (`(<TEXT>, Q, I) -> A`) | `r=32` | **`95.83%`** gated `hard_ok` on 120-row 15-lang Wikipedia holdout; **`5×` lower** technical container leak |
 | [`essobi/FlintStone-4B-Verdict`](https://huggingface.co/essobi/FlintStone-4B-Verdict) | **Stage 3** — 1-token Platt-calibrated `Yes`/`No` grounding & corpus quality filter (`platt_calibration.json`) | `r=16` | **`0.8058` AUROC**, `0.0718` Brier, `0.0600` ECE (**`95.8–96.7%`** kept `hard_ok` at 20% abstention) |
 
+- **Hugging Face Collection (5 LoRAs + Sample Corpus):** [`essobi/flintstone-5-lora-synthetic-pre-training-data-forge`](https://huggingface.co/collections/essobi/flintstone-5-lora-synthetic-pre-training-data-forge-6b30812b3195a1105bd601c2)
 - **End-to-End Sample Corpus on Hugging Face (`CC-BY-4.0`):** [`essobi/FlintStone-Sample-Corpus`](https://huggingface.co/datasets/essobi/FlintStone-Sample-Corpus)
 
 ---
